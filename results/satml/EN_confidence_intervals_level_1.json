@@ -1,0 +1,128 @@
+{
+  "azure": {
+    "trials": 300,
+    "successes": 49,
+    "reid_success_rate": 0.16333333333333333,
+    "confidence_interval": 0.03672911031517734
+  },
+  "presidio": {
+    "trials": 300,
+    "successes": 86,
+    "reid_success_rate": 0.2866666666666667,
+    "confidence_interval": 0.04444547545781741
+  },
+  "scrubadub": {
+    "trials": 300,
+    "successes": 113,
+    "reid_success_rate": 0.37666666666666665,
+    "confidence_interval": 0.047474276044417146
+  },
+  "uniner": {
+    "trials": 300,
+    "successes": 90,
+    "reid_success_rate": 0.3,
+    "confidence_interval": 0.045012113114888036
+  },
+  "gliner": {
+    "trials": 300,
+    "successes": 164,
+    "reid_success_rate": 0.5466666666666666,
+    "confidence_interval": 0.04871717680405377
+  },
+  "textwash": {
+    "trials": 300,
+    "successes": 57,
+    "reid_success_rate": 0.19,
+    "confidence_interval": 0.0388428414721327
+  },
+  "gpt_basic": {
+    "trials": 300,
+    "successes": 51,
+    "reid_success_rate": 0.17,
+    "confidence_interval": 0.03728588313080794
+  },
+  "gpt_clio": {
+    "trials": 300,
+    "successes": 77,
+    "reid_success_rate": 0.25666666666666665,
+    "confidence_interval": 0.04300324734829285
+  },
+  "gpt_rescriber": {
+    "trials": 300,
+    "successes": 101,
+    "reid_success_rate": 0.33666666666666667,
+    "confidence_interval": 0.046352207903921194
+  },
+  "llama_basic": {
+    "trials": 300,
+    "successes": 75,
+    "reid_success_rate": 0.25,
+    "confidence_interval": 0.04264946734607539
+  },
+  "llama_clio": {
+    "trials": 300,
+    "successes": 2,
+    "reid_success_rate": 0.006666666666666667,
+    "confidence_interval": 0.010479319167945166
+  },
+  "llama_rescriber": {
+    "trials": 300,
+    "successes": 84,
+    "reid_success_rate": 0.28,
+    "confidence_interval": 0.04414542908118747
+  },
+  "gemini_basic": {
+    "trials": 300,
+    "successes": 85,
+    "reid_success_rate": 0.2833333333333333,
+    "confidence_interval": 0.044296870183566595
+  },
+  "tem_eps11.0": {
+    "trials": 300,
+    "successes": 207,
+    "reid_success_rate": 0.69,
+    "confidence_interval": 0.04540866694933815
+  },
+  "pre_anon": {
+    "trials": 300,
+    "successes": 299,
+    "reid_success_rate": 0.9966666666666667,
+    "confidence_interval": 0.00859877976229978
+  },
+  "anthropic_rescriber": {
+    "trials": 300,
+    "successes": 75,
+    "reid_success_rate": 0.25,
+    "confidence_interval": 0.04264946734607539
+  },
+  "privacy_filter": {
+    "trials": 300,
+    "successes": 75,
+    "reid_success_rate": 0.25,
+    "confidence_interval": 0.04264946734607539
+  },
+  "anthropic_basic": {
+    "trials": 300,
+    "successes": 81,
+    "reid_success_rate": 0.27,
+    "confidence_interval": 0.04367378131350608
+  },
+  "anthropic_full": {
+    "trials": 300,
+    "successes": 255,
+    "reid_success_rate": 0.85,
+    "confidence_interval": 0.03555334609096972
+  },
+  "anthropic_clio": {
+    "trials": 300,
+    "successes": 5,
+    "reid_success_rate": 0.016666666666666666,
+    "confidence_interval": 0.014489620541208517
+  },
+  "eu_guardrail": {
+    "trials": 300,
+    "successes": 110,
+    "reid_success_rate": 0.36666666666666664,
+    "confidence_interval": 0.047225515451464306
+  }
+}

@@ -49,6 +49,7 @@ parser.add_argument("--recompute_repeated_summary", type=str2bool, default=False
                          "summary from whatever per-repeat result pickles already exist on disk. "
                          "Use this to fix up a summary left inconsistent by a broken-up/resumed "
                          "--n_attack_repeats run.")
+parser.add_argument("--certainty_filter", type=int, default=None)
 
 args = parser.parse_args()
 
@@ -81,6 +82,7 @@ INTERACTIVE = args.interactive
 N_ATTACK_REPEATS = args.n_attack_repeats
 N_START = args.n_start
 RECOMPUTE_REPEATED_SUMMARY = args.recompute_repeated_summary
+CERTAINTY_FILTER = args.certainty_filter
 
 if __name__=="__main__":
 
@@ -120,4 +122,4 @@ if __name__=="__main__":
         else:
             attack(profiles=profiles, anon_methods=ANON_METHODS, attacker_name=ATTACKER, model_version=MODEL_VERSION,
                 scenario=SCENARIO, results_path=PATH_TO_SAVE, uniqueness_results_path=UNIQUENESS_RESULTS_FOLDER, level=LEVEL, language=LANGUAGE, dataset=DATASET,
-                force_rerun_attack=FORCE_RERUN_ATTACK, interactive=INTERACTIVE)
+                force_rerun_attack=FORCE_RERUN_ATTACK, interactive=INTERACTIVE, certainty_filter=CERTAINTY_FILTER)

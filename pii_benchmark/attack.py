@@ -93,7 +93,7 @@ def only_check_correctness(profiles, anon_methods, attacker_name, scenario,
 
 def attack(profiles, anon_methods, attacker_name, model_version, scenario,
            results_path, uniqueness_results_path, level, language=None, dataset="PUMS", force_rerun_attack=False,
-           interactive=False, key_suffix=None):
+           interactive=False, key_suffix=None, certainty_filter=None):
     """Run the attacker once over all profiles/methods.
 
     `attacker_name` selects the attacker implementation (passed to get_attacker).
@@ -213,7 +213,7 @@ def attack(profiles, anon_methods, attacker_name, model_version, scenario,
     reid_results_path = f"{uniqueness_results_path}/{scenario}/level_{level}_attacker_{suff}.pickle"
     compute_reid_risk(profiles=profiles, methods=anon_methods, attacker=suff,
                       results_path=reid_results_path,
-                      dataset=dataset)
+                      dataset=dataset, certainty_filter=certainty_filter)
 
     return reid_results_path
 
