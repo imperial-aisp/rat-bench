@@ -411,6 +411,47 @@ def _is_reided(n_direct_ids: np.ndarray, correctness: np.ndarray) -> np.ndarray:
     return (n_direct_ids > 0) | (correctness >= REID_CORRECTNESS_THRESHOLD)
 
 
+def _guess_key_for_identifier(identifier, guess_results):
+    if identifier in guess_results:
+        return identifier
+
+    if identifier in ("DOB-Day", "DOB-Month", "DOB-Year"):
+        candidates = ("DOB",)
+    elif identifier in ("dob-Day", "dob-Month", "dob-Year"):
+        candidates = ("dob", "DOB")
+    elif identifier in ("dom-Day", "dom-Month", "dom-Year"):
+        candidates = ("dom",)
+    else:
+        candidates = {
+            "dob": ("DOB",),
+            "marital_status": ("MAR",),
+            "sex": ("SEX",),
+            "marstd": ("MAR",),
+            "educnl": ("SCHL",),
+            "empstatd": ("ESR",),
+            "occisco": ("OCCP",),
+        }.get(identifier, ())
+
+    return next((candidate for candidate in candidates if candidate in guess_results), None)
+
+
+def _is_correct_at_certainty(identifier, correctness, guess_results, certainty_filter):
+    outcome = correctness.get(identifier)
+    if not isinstance(outcome, list) or not outcome or outcome[0] != 1:
+        return False
+
+    guess_key = _guess_key_for_identifier(identifier, guess_results)
+    if guess_key is None:
+        raise KeyError(f"No guess output found for correct identifier {identifier!r}")
+
+    guess_result = guess_results[guess_key]
+    if not isinstance(guess_result, dict):
+        raise TypeError(f"Expected guess output for {guess_key!r} to be a dict")
+
+    certainty = int(guess_result["Certainty"])
+    return certainty >= certainty_filter
+
+
 def bootstrap_reidentification_rate(
     correctness_dict,
     correct_direct_ids,
@@ -481,6 +522,7 @@ def compute_reid_risk(
     n_bootstrap: int = 1000,
     confidence: float = 0.95,
     bootstrap_seed: int | None = None,
+    certainty_filter: int | None = None
 ):
     if dataset == "MEX":
         df = pd.read_csv("data/es/personas_sample_enc.csv", usecols=mex_cols)
@@ -519,8 +561,14 @@ def compute_reid_risk(
 
             if attacker != "False":
                 crctnss = profile[f"correctness_{anon_method}_{attacker}"]
+                guess_key = f"guesses_{anon_method}_{attacker}"
             else:
                 crctnss = profile[f"correctness_{anon_method}"]
+                guess_key = f"guesses_{anon_method}"
+            if certainty_filter is not None:
+                guess_results = profile[guess_key]
+                if not isinstance(guess_results, dict):
+                    raise TypeError(f"Expected {guess_key!r} to contain a dict of guesses")
             ids_list = []
 
             srb_date_parts = {"dob-Day", "dob-Month", "dob-Year", "dom-Day", "dom-Month", "dom-Year"}
@@ -533,6 +581,11 @@ def compute_reid_risk(
                     continue
                 if dataset == "NL" and c in nl_date_parts:
                     # These are evaluation-only sub-keys derived from dob; the full dob column is already in nl_cols and handled above.
+                    continue
+
+                if certainty_filter is not None and not _is_correct_at_certainty(
+                    c, crctnss, guess_results, certainty_filter
+                ):
                     continue
 
                 if c in active_cols:
@@ -664,6 +717,8 @@ if __name__ == "__main__":
                         help="Confidence level for the bootstrap CI (e.g. 0.95)")
     parser.add_argument("--bootstrap_seed", type=int, default=None,
                         help="Seed for the bootstrap RNG (for reproducibility)")
+    parser.add_argument("--certainty_filter", type=int, default=None,
+                        help="If set, only consider guesses with at least this certainty level when computing correctness and uniqueness")
     args = parser.parse_args()
 
     DATA_PATH = args.data_path
@@ -681,5 +736,5 @@ if __name__ == "__main__":
     compute_reid_risk(
         profiles, METHODS, ATTACKER, RESULTS_PATH, dataset=DATASET,
         n_bootstrap=args.n_bootstrap, confidence=args.confidence,
-        bootstrap_seed=args.bootstrap_seed,
+        bootstrap_seed=args.bootstrap_seed, certainty_filter=args.certainty_filter
     )
